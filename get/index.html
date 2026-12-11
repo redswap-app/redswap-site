@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get RedSwap</title>
-<meta name="description" content="Download RedSwap: shift trades built for firefighters, IOUs tracked for you, and a firefighter and family business directory.">
+<meta name="description" content="Install RedSwap: shift trades built for firefighters. Join the pilot on iPhone or Android.">
 <meta property="og:title" content="Get RedSwap: Shift trades built for firefighters">
-<meta property="og:description" content="Your crew invited you to RedSwap. Trade shifts, track IOUs and hire the crew.">
+<meta property="og:description" content="Your department is trying RedSwap. Install it on your iPhone or Android in three steps.">
 <meta property="og:image" content="https://redswap.app/img/og-image.png">
 <meta property="og:url" content="https://redswap.app/get/">
 <meta name="theme-color" content="#121417">
@@ -15,32 +15,122 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   body { margin:0; background:#121417; color:#f4f2ee; font:17px/1.6 Barlow, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-  main { max-width:520px; margin:0 auto; padding:48px 20px 56px; text-align:center; }
-  img.logo { width:132px; height:132px; border-radius:28px; box-shadow:0 14px 40px rgba(0,0,0,.5); }
-  h1 { font:800 40px 'Barlow Semi Condensed', sans-serif; margin:22px 0 4px; letter-spacing:1px; }
+  main { max-width:520px; margin:0 auto; padding:40px 20px 56px; }
+  header { text-align:center; }
+  img.logo { width:104px; height:104px; border-radius:24px; box-shadow:0 14px 40px rgba(0,0,0,.5); }
+  h1 { font:800 38px 'Barlow Semi Condensed', sans-serif; margin:18px 0 0; letter-spacing:1px; }
   h1 span { color:#f04a3e; }
-  p { color:#c3c8ce; }
-  .plate { background:#0d0e10; border-radius:8px; padding:9px; margin:26px 0; text-align:left; }
+  .lead { color:#c3c8ce; margin:4px 0 0; }
+  h2 { font:800 24px 'Barlow Semi Condensed', sans-serif; margin:0 0 2px; letter-spacing:.5px; }
+  p { color:#c3c8ce; margin:8px 0; }
+  .plate { background:#0d0e10; border-radius:8px; padding:9px; margin:22px 0; }
   .plate > div { border:1.5px solid #c8963a; border-radius:3px; padding:18px; }
-  .btn { display:block; margin:10px 0; padding:14px; border-radius:26px; text-decoration:none; font:700 17px 'Barlow Semi Condensed', sans-serif; text-align:center; }
-  .btn.red { background:#f04a3e; color:#fff; } .btn.ghost { border:1.5px solid #c8963a; color:#f4f2ee; }
-  .muted { color:#a3a9b2; font-size:14px; }
+  ol { margin:12px 0 0; padding:0; list-style:none; counter-reset:step; }
+  ol li { counter-increment:step; position:relative; padding:0 0 16px 40px; color:#f4f2ee; }
+  ol li::before { content:counter(step); position:absolute; left:0; top:1px; width:28px; height:28px; border-radius:50%;
+                  background:#f04a3e; color:#fff; font:800 16px/28px 'Barlow Semi Condensed', sans-serif; text-align:center; }
+  ol li small { display:block; color:#a3a9b2; font-size:15px; line-height:1.45; margin-top:2px; }
+  .btn { display:block; margin:10px 0 0; padding:13px 14px; min-height:22px; border-radius:26px; text-decoration:none;
+         font:700 17px 'Barlow Semi Condensed', sans-serif; text-align:center; }
+  .btn.red { background:#f04a3e; color:#fff; }
+  .btn.ghost { border:1.5px solid #c8963a; color:#f4f2ee; }
+  .note { background:#1d2025; border-radius:8px; padding:12px 14px; color:#e8d3a6; font-size:15px; line-height:1.5; margin:4px 0 0; }
+  .other { text-align:center; margin:6px 0 0; }
+  .other button { background:none; border:0; color:#e0b866; font:600 16px Barlow, sans-serif; text-decoration:underline; cursor:pointer; padding:10px; }
+  .muted { color:#a3a9b2; font-size:14px; text-align:center; }
   a { color:#e0b866; }
+  .hidden { display:none; }
 </style>
 </head>
 <body>
 <main>
-  <img class="logo" src="/img/logo-shield.png" alt="RedSwap">
-  <h1><span>RED</span>SWAP</h1>
-  <p>Shift trades built for firefighters.</p>
-  <div class="plate"><div>
-    <b>Your crew invited you to RedSwap.</b>
-    <p style="margin:8px 0 0">RedSwap is in testing with departments in Texas and coming soon to the App Store and Google Play.
-    If your department is testing, use the install link your crew or department sent you, then sign up with your invite code.</p>
+  <header>
+    <img class="logo" src="/img/logo-shield.png" alt="RedSwap">
+    <h1><span>RED</span>SWAP</h1>
+    <p class="lead">Shift trades built for firefighters. Your department is trying it out. Install it in three steps.</p>
+  </header>
+
+  <!-- iPhone -->
+  <section id="ios" class="plate"><div>
+    <h2>On iPhone</h2>
+    <p>RedSwap runs through TestFlight, Apple's app for trying new apps before they're in the App Store.</p>
+    <ol>
+      <li>Install TestFlight from the App Store.
+        <a class="btn ghost" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a></li>
+      <li>Open the RedSwap invite, tap <b>Accept</b>, then <b>Install</b>.
+        <a class="btn red" href="https://testflight.apple.com/join/NTAMChxq">Install RedSwap</a></li>
+      <li>Open RedSwap and create your account.
+        <small>Updates show up in TestFlight. Once RedSwap is in the App Store, you switch over with the same account.</small></li>
+    </ol>
+  </div></section>
+
+  <!-- Android -->
+  <section id="android" class="plate"><div>
+    <h2>On Android</h2>
+    <p>Use the same Google account your Play Store uses, so Google knows you're a tester.</p>
+    <ol>
+      <li>Join the RedSwap testers group: tap <b>Join group</b>.
+        <a class="btn ghost" href="https://groups.google.com/g/redswap-testers">Join the testers group</a></li>
+      <li>Become a tester: tap <b>Become a tester</b>.
+        <a class="btn ghost" href="https://play.google.com/apps/testing/com.redswap.app">Become a tester</a></li>
+      <li>Install RedSwap from Google Play, then open it and create your account.
+        <a class="btn red" href="https://play.google.com/store/apps/details?id=com.redswap.app">Install RedSwap</a>
+        <small>If Google Play says the app isn't available, wait a few minutes after step 2 and try again.</small></li>
+    </ol>
+    <p class="note"><b>Please keep RedSwap installed for at least 14 days.</b> Google needs 12 testers for two weeks
+      before RedSwap can go on Google Play for everyone.</p>
+  </div></section>
+
+  <p class="other"><button id="showOther" type="button" class="hidden"></button></p>
+
+  <!-- Account -->
+  <section class="plate"><div>
+    <h2>Then create your account</h2>
+    <ol>
+      <li>Tap <b>Create account</b> and enter your email and a password.</li>
+      <li>Enter the 6-digit code we email you.</li>
+      <li>Pick your department, your shift and your rank.
+        <small>Once a crewmate or your department confirms you're a member, the trade board opens.</small></li>
+    </ol>
+  </div></section>
+
+  <div id="invite" class="plate hidden"><div style="text-align:center">
+    <div style="font:700 13px 'Barlow Semi Condensed';letter-spacing:2px;color:#e0b866">YOUR INVITE CODE</div>
+    <div id="code" style="font:800 40px 'Barlow Semi Condensed';letter-spacing:5px;margin:4px 0 6px"></div>
+    <button id="copy" style="background:#f04a3e;color:#fff;border:0;border-radius:22px;padding:10px 22px;font:700 16px 'Barlow Semi Condensed';cursor:pointer">Copy code</button>
+    <p style="margin:10px 0 0;font-size:15px">Enter this code when you create your account so your crewmate gets credit for inviting you.</p>
   </div></div>
-  <a class="btn red" href="/">Learn about RedSwap</a>
-  <a class="btn ghost" href="mailto:support@redswap.app?subject=RedSwap%20for%20my%20department">Get RedSwap for my department</a>
-  <p class="muted">Questions? <a href="mailto:support@redswap.app">support@redswap.app</a></p>
+
+  <p class="muted">Questions? <a href="mailto:support@redswap.app">support@redswap.app</a> &middot; <a href="/">About RedSwap</a></p>
 </main>
+<script>
+  (function () {
+    // The phone it's opened on goes first; the other is one tap away.
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    var android = /Android/.test(ua);
+    var iosEl = document.getElementById('ios'), andEl = document.getElementById('android');
+    var btn = document.getElementById('showOther');
+    function only(show, hide, label) {
+      hide.classList.add('hidden');
+      btn.textContent = label;
+      btn.classList.remove('hidden');
+      btn.onclick = function () { hide.classList.remove('hidden'); btn.classList.add('hidden'); };
+    }
+    if (ios) only(iosEl, andEl, 'Using an Android phone?');
+    else if (android) only(andEl, iosEl, 'Using an iPhone?');
+
+    // An invite link (redswap.app/get?code=ABC123) shows the code to enter.
+    var c = (new URLSearchParams(location.search).get('code') || '').trim();
+    if (!/^[A-Za-z0-9-]{3,16}$/.test(c)) return;
+    document.getElementById('code').textContent = c.toUpperCase();
+    document.getElementById('invite').classList.remove('hidden');
+    document.getElementById('copy').onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(c.toUpperCase()) : Promise.reject()).then(
+        function () { b.textContent = 'Copied'; }, function () { b.textContent = c.toUpperCase(); });
+    };
+  })();
+</script>
 </body>
 </html>
