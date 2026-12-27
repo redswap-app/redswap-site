@@ -110,7 +110,9 @@
     var m = q.match(/(?:^|&)d=([^&]*)/);
     var key = '';
     try { key = decodeURIComponent(m ? m[1] : q.split('&')[0]); } catch (e) { key = ''; }
-    key = key.trim().toLowerCase();
+    // A link pasted into a text, email or chat can pick up a quote mark or
+    // full stop at either end; a slug never starts or ends with one.
+    key = key.trim().toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
     if (!/^[a-z0-9-]{1,120}$/.test(key)) { show('missing'); return; }
 
     fetch(SB_URL + '/rest/v1/rpc/public_department_page', {
