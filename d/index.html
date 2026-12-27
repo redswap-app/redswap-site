@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your department on RedSwap</title>
+<meta name="description" content="See how many of your crew have joined RedSwap, the shift-trade app built for firefighters.">
+<meta property="og:title" content="Your department on RedSwap">
+<meta property="og:description" content="See how many of your crew have joined RedSwap, the shift-trade app built for firefighters.">
+<meta property="og:image" content="https://redswap.app/img/og-image.png">
+<meta name="theme-color" content="#121417">
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#121417; color:#f4f2ee; font:17px/1.6 Barlow, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:32px 22px 48px; }
+  .brand { display:inline-block; font:800 28px/1 'Barlow Semi Condensed', sans-serif; letter-spacing:3px; color:#f4f2ee; text-decoration:none; }
+  .brand span { color:#f04a3e; }
+  .bar { width:36px; height:3px; border-radius:2px; background:#e0b866; margin-top:9px; }
+  .label { font:800 13px/1.4 Barlow, sans-serif; letter-spacing:1.3px; color:#a3a9b2; text-transform:uppercase; }
+  h1 { font:800 36px/1.05 'Barlow Semi Condensed', sans-serif; margin:24px 0 0; }
+  .city { color:#c3c8ce; margin:6px 0 0; }
+  .card { margin-top:20px; background:#1e2228; border-radius:16px; padding:18px 16px; }
+  .count { margin-top:10px; display:flex; align-items:flex-end; gap:6px; }
+  .count b { font:800 52px/0.9 'Barlow Semi Condensed', sans-serif; color:#f04a3e; }
+  .count span { padding-bottom:4px; color:#a3a9b2; font-size:16px; }
+  .count small { margin-left:auto; padding-bottom:4px; color:#a3a9b2; font-size:14px; }
+  .track { margin-top:12px; height:10px; border-radius:5px; background:#343a42; overflow:hidden; }
+  .track div { height:10px; border-radius:5px; background:#f04a3e; width:0; }
+  .card p { margin:12px 0 0; font-weight:700; }
+  .pro { margin-top:14px; display:flex; gap:10px; color:#e0b866; font-weight:600; font-size:16px; line-height:1.45; }
+  .pro svg { flex-shrink:0; margin-top:2px; }
+  ol { margin:10px 0 0; padding:0; list-style:none; counter-reset:step; }
+  ol li { counter-increment:step; position:relative; padding:0 0 12px 34px; color:#d5d9de; font-size:16px; line-height:1.45; }
+  ol li::before { content:counter(step); position:absolute; left:0; top:0; width:22px; height:22px; border-radius:50%;
+                  background:#262a31; color:#f4f2ee; font:800 13px/22px Barlow, sans-serif; text-align:center; }
+  .how { margin-top:24px; }
+  .btn { display:block; margin-top:20px; padding:15px; border-radius:28px; background:#f04a3e; color:#16181a; text-align:center;
+         text-decoration:none; font:800 18px 'Barlow Semi Condensed', sans-serif; }
+  .note { color:#c3c8ce; margin:8px 0 0; }
+  footer { margin-top:40px; text-align:center; color:#7d848d; font-size:13px; }
+  footer a { color:#a3a9b2; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><span>RED</span>SWAP</a>
+  <div class="bar"></div>
+
+  <p id="loading" class="label" style="margin-top:28px">Loading…</p>
+
+  <section id="page" class="hidden">
+    <h1 id="name"></h1>
+    <p class="city" id="city"></p>
+
+    <div class="card" id="opening">
+      <div class="label" id="opensAt"></div>
+      <div class="count"><b id="verified"></b><span id="ofThreshold"></span><small id="pending"></small></div>
+      <div class="track"><div id="fill"></div></div>
+      <p id="left"></p>
+    </div>
+
+    <div class="card hidden" id="open">
+      <div class="label">The swap board is open</div>
+      <div class="count"><b id="members"></b><span>members on RedSwap</span></div>
+    </div>
+
+    <div class="pro hidden" id="pro">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#e0b866"/></svg>
+      <span id="proText"></span>
+    </div>
+
+    <div class="how">
+      <div class="label">How it works</div>
+      <ol>
+        <li id="step1"></li>
+        <li>Two coworkers vouch for you.</li>
+        <li>Post the days you need covered. Crew who can work them get an alert.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="missing" class="hidden">
+    <h1>We couldn't find that department.</h1>
+    <p class="note">Check the link, or get RedSwap and find your department when you sign up.</p>
+  </section>
+
+  <section id="failed" class="hidden">
+    <h1>Couldn't load the department.</h1>
+    <p class="note">Check your signal and reload the page.</p>
+  </section>
+
+  <a class="btn" href="/get/">Get RedSwap</a>
+  <footer>RedSwap LLC · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script>
+  (function () {
+    // A department's counts from RedSwap: how many are verified, how many
+    // wait for a vouch, and what opens the board. Counts only, never names.
+    var SB_URL = 'https://jlukpjpszawwqrjgmgnx.supabase.co';
+    var SB_KEY = 'sb_publishable_4xzkmJ2imGkU-FBkifeRbA_DynR2cSE';
+    function el(id) { return document.getElementById(id); }
+    function show(id) {
+      ['loading', 'page', 'missing', 'failed'].forEach(function (x) { el(x).classList.toggle('hidden', x !== id); });
+    }
+    // redswap.app/d/?conroe-fire-department (or ?d=..., or the department's number)
+    var q = location.search.replace(/^\?/, '');
+    var m = q.match(/(?:^|&)d=([^&]*)/);
+    var key = '';
+    try { key = decodeURIComponent(m ? m[1] : q.split('&')[0]); } catch (e) { key = ''; }
+    key = key.trim().toLowerCase();
+    if (!/^[a-z0-9-]{1,120}$/.test(key)) { show('missing'); return; }
+
+    fetch(SB_URL + '/rest/v1/rpc/public_department_page', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_key: key })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (c) {
+      if (!c || c.result !== 'ok') { show('missing'); return; }
+      var name = c.department || 'Your department';
+      var verified = +c.verified || 0;
+      var pending = +c.pending || 0;
+      var threshold = +c.threshold || 20;
+      document.title = name + ' on RedSwap';
+      el('name').textContent = name;
+      el('city').textContent = c.city || '';
+      el('step1').textContent = 'Get RedSwap and pick ' + name + '.';
+      if (c.live) {
+        el('opening').classList.add('hidden');
+        el('open').classList.remove('hidden');
+        el('members').textContent = verified;
+      } else {
+        var left = Math.max(0, threshold - verified);
+        el('opensAt').textContent = 'The swap board opens at ' + threshold;
+        el('verified').textContent = verified;
+        el('ofThreshold').textContent = '/ ' + threshold + ' verified';
+        el('pending').textContent = pending > 0 ? '+' + pending + ' waiting for a vouch' : '';
+        el('fill').style.width = Math.min(100, Math.round(verified * 100 / threshold)) + '%';
+        el('left').textContent = left > 0
+          ? left + ' more, and the board opens for everyone.'
+          : 'Ready to open.';
+      }
+      if (c.founding_pro_days) {
+        el('proText').textContent = 'Everyone who joins now gets ' + c.founding_pro_days + ' days of RedSwap Pro free.';
+        el('pro').classList.remove('hidden');
+      }
+      show('page');
+    }).catch(function () { show('failed'); });
+  })();
+</script>
+</body>
+</html>

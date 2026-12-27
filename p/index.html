@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A shift trade on RedSwap</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A firefighter needs a shift covered. See the day and the shift, and get RedSwap.">
+<meta property="og:title" content="A shift trade on RedSwap">
+<meta property="og:description" content="A firefighter needs a shift covered. See the day and the shift, and get RedSwap.">
+<meta property="og:image" content="https://redswap.app/img/og-image.png">
+<meta name="theme-color" content="#121417">
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#121417; color:#f4f2ee; font:17px/1.6 Barlow, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:32px 22px 48px; }
+  .brand { display:inline-block; font:800 28px/1 'Barlow Semi Condensed', sans-serif; letter-spacing:3px; color:#f4f2ee; text-decoration:none; }
+  .brand span { color:#f04a3e; }
+  .bar { width:36px; height:3px; border-radius:2px; background:#e0b866; margin-top:9px; }
+  .label { margin-top:28px; font:800 13px/1.4 Barlow, sans-serif; letter-spacing:1.3px; color:#a3a9b2; text-transform:uppercase; }
+  h1 { font:800 46px/1.05 'Barlow Semi Condensed', sans-serif; margin:8px 0 0; }
+  h1.small { font-size:34px; }
+  .when { color:#c3c8ce; margin:8px 0 0; }
+  .state { margin:10px 0 0; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .state i { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .open { color:#3dd68c; } .open i { background:#3dd68c; }
+  .done { color:#e0b866; } .done i { background:#e0b866; }
+  .card { margin-top:20px; background:#1e2228; border-radius:16px; padding:16px; }
+  .pill { display:inline-block; padding:2px 12px; border-radius:14px; border:1.5px solid #f04a3e; font-weight:700; font-size:15px; }
+  .card p { margin:8px 0 0; color:#d5d9de; font-size:16px; line-height:1.45; }
+  .lock { margin-top:16px; display:flex; gap:10px; color:#a3a9b2; font-size:15px; line-height:1.45; }
+  .lock svg { flex-shrink:0; margin-top:2px; }
+  .btn { display:block; margin-top:26px; padding:15px; border-radius:28px; background:#f04a3e; color:#16181a; text-align:center;
+         text-decoration:none; font:800 18px 'Barlow Semi Condensed', sans-serif; }
+  .sub { margin:14px 0 0; text-align:center; color:#a3a9b2; font-size:15px; }
+  footer { margin-top:40px; text-align:center; color:#7d848d; font-size:13px; }
+  footer a { color:#a3a9b2; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><span>RED</span>SWAP</a>
+  <div class="bar"></div>
+
+  <p id="loading" class="label">Loading the shift…</p>
+
+  <section id="card" class="hidden">
+    <div class="label" id="dept"></div>
+    <h1 id="day"></h1>
+    <p class="when" id="when"></p>
+    <p class="state" id="state"><i></i><span id="stateText"></span></p>
+    <div class="card">
+      <span class="pill" id="kind"></span>
+      <p id="kindText"></p>
+    </div>
+    <div class="lock">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#a3a9b2" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="#a3a9b2" stroke-width="2"/></svg>
+      <span id="lockText"></span>
+    </div>
+  </section>
+
+  <section id="missing" class="hidden">
+    <h1 class="small">This link doesn't work.</h1>
+    <p class="when">The post may have been taken down. Ask whoever sent it, or see what's open in the RedSwap app.</p>
+  </section>
+
+  <section id="failed" class="hidden">
+    <h1 class="small">Couldn't load the shift.</h1>
+    <p class="when">Check your signal and reload the page.</p>
+  </section>
+
+  <a class="btn" href="/get/">Get RedSwap</a>
+  <p class="sub hidden" id="onBoard">On RedSwap already? Open the app. It's on your Board.</p>
+  <footer>RedSwap LLC · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+<script>
+  (function () {
+    // The post's card from RedSwap: the department, the day, the shift, the
+    // kind of trade and whether it's still open. Never a name.
+    var SB_URL = 'https://jlukpjpszawwqrjgmgnx.supabase.co';
+    var SB_KEY = 'sb_publishable_4xzkmJ2imGkU-FBkifeRbA_DynR2cSE';
+    var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var KIND = {
+      swap: ['Swap', 'You cover this day, and the poster works one of your shifts in return.'],
+      iou: ['IOU', 'You cover this day, and the poster owes you a shift, paid back later.'],
+      swap_or_iou: ['Swap or IOU', 'You cover this day, and the poster works one of your shifts in return, now or later.'],
+      text: ['Text for details', 'You and the poster work out the details by text.']
+    };
+    function el(id) { return document.getElementById(id); }
+    function show(id) {
+      ['loading', 'card', 'missing', 'failed'].forEach(function (x) { el(x).classList.toggle('hidden', x !== id); });
+    }
+    // redswap.app/p/?7KQ2M (or ?c=7KQ2M)
+    var q = location.search.replace(/^\?/, '');
+    var m = q.match(/(?:^|&)c=([^&]*)/);
+    var code = '';
+    try { code = decodeURIComponent(m ? m[1] : q.split('&')[0]); } catch (e) { code = ''; }
+    code = code.trim().toUpperCase();
+    if (!/^[A-Z0-9]{4,12}$/.test(code)) { show('missing'); return; }
+
+    fetch(SB_URL + '/rest/v1/rpc/public_post_card', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_code: code })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (c) {
+      if (!c || c.result !== 'ok') { show('missing'); return; }
+      var p = String(c.date || '').split('-');
+      var d = new Date(+p[0], +p[1] - 1, +p[2]);
+      var day = DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
+      if (d.getFullYear() !== new Date().getFullYear()) day += ', ' + d.getFullYear();
+      var shift = c.shift ? c.shift + ' shift' : '';
+      var when = (c.start && c.end)
+        ? c.start + '–' + c.end + (shift ? ' · ' + shift : '')
+        : (shift ? shift + ' · ' : '') + 'Whole shift';
+      var k = KIND[c.kind] || KIND.swap;
+      el('dept').textContent = 'Shift trade · ' + (c.department || 'Fire department');
+      el('day').textContent = day;
+      el('when').textContent = when;
+      var st = el('state');
+      st.className = 'state ' + (c.state === 'open' ? 'open' : 'done');
+      el('stateText').textContent = c.state === 'open' ? 'Still open'
+        : (c.state === 'covered' ? 'This shift is covered.' : 'This post is no longer open.');
+      el('kind').textContent = k[0];
+      el('kindText').textContent = k[1];
+      el('lockText').textContent = "Who's asking, and the details, are in the RedSwap app for verified members of "
+        + (c.department || 'the department') + '.';
+      // Only an open post is on members' Boards.
+      el('onBoard').classList.toggle('hidden', c.state !== 'open');
+      show('card');
+    }).catch(function () { show('failed'); });
+  })();
+</script>
+</body>
+</html>
