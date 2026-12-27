@@ -99,7 +99,9 @@
     var m = q.match(/(?:^|&)c=([^&]*)/);
     var code = '';
     try { code = decodeURIComponent(m ? m[1] : q.split('&')[0]); } catch (e) { code = ''; }
-    code = code.trim().toUpperCase();
+    // A link pasted into a text, email or chat can pick up a quote mark or
+    // full stop at either end.
+    code = code.trim().toUpperCase().replace(/^[^A-Z0-9]+|[^A-Z0-9]+$/g, '');
     if (!/^[A-Z0-9]{4,12}$/.test(code)) { show('missing'); return; }
 
     fetch(SB_URL + '/rest/v1/rpc/public_post_card', {
