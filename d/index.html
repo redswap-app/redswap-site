@@ -64,7 +64,7 @@
 
     <div class="card hidden" id="open">
       <div class="label">The swap board is open</div>
-      <div class="count"><b id="members"></b><span>members on RedSwap</span></div>
+      <div class="count"><b id="members"></b><span id="membersLabel">members on RedSwap</span></div>
     </div>
 
     <div class="pro hidden" id="pro">
@@ -134,6 +134,7 @@
         el('opening').classList.add('hidden');
         el('open').classList.remove('hidden');
         el('members').textContent = verified;
+        el('membersLabel').textContent = (verified === 1 ? 'member' : 'members') + ' on RedSwap';
       } else {
         var left = Math.max(0, threshold - verified);
         el('opensAt').textContent = 'The swap board opens at ' + threshold;
